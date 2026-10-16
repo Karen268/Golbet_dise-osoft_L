@@ -1,11 +1,15 @@
 ﻿// GolBet.Web/Controllers/TeamsController.cs
+using Golbet.Repositories.Data;   // IdentitySeeder constants 
 using GolBet.Services.DTOs;
 using GolBet.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GolBet.Web.Controllers;
 
+[Authorize(Roles = DbSeeder.AdminRole)]
 public class TeamsController : Controller
+
 {
     private readonly ITeamService _teamService;
 
@@ -16,6 +20,7 @@ public class TeamsController : Controller
     public async Task<IActionResult> Index()
         => View(await _teamService.GetAllAsync());
 
+    
     // GET /Teams/Create
     public IActionResult Create() => View(new TeamFormDto());
 

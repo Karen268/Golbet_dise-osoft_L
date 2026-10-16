@@ -2,9 +2,9 @@
 // GolBet.Repositories/Implementations/MatchRepository.cs
 using Golbet.Entities;
 using Golbet.Entities.Enums;
-using Golbet.Repositories.Data;
 using GolBet.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using Golbet.Repositories.Data;
 
 namespace GolBet.Repositories.Implementations;
 
@@ -14,8 +14,8 @@ public class MatchRepository : GenericRepository<Match>, IMatchRepository
 
     //public Task<Match> AddAsync(Match entity)
     //{
-       // throw new NotImplementedException();
-   // }
+    // throw new NotImplementedException();
+    // }
 
     public async Task<IEnumerable<Match>> GetAllWithTeamsAsync(MatchStatus? status = null)
     {
