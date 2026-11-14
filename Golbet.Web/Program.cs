@@ -10,10 +10,11 @@ using Microsoft.EntityFrameworkCore;
 using System.Globalization;
 
 var culture = new CultureInfo("es-CO");
+culture.NumberFormat = (NumberFormatInfo)CultureInfo.InvariantCulture.NumberFormat.Clone();
+culture.NumberFormat.NumberGroupSeparator = "";
+
 CultureInfo.DefaultThreadCurrentCulture = culture;
 CultureInfo.DefaultThreadCurrentUICulture = culture;
-
-
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -43,8 +44,6 @@ builder.Services.AddIdentity<AppUser, IdentityRole>(options =>
 
 .AddEntityFrameworkStores<AppDbContext>();
 
-
-
 builder.Services.ConfigureApplicationCookie(options =>
 
 {
@@ -60,14 +59,15 @@ builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepositor
 
 // Specific repositories
 builder.Services.AddScoped<IMatchRepository, MatchRepository>();
-builder.Services.AddScoped<ITeamService, TeamService>();
+builder.Services.AddScoped<IBetRepository, BetRepository>();
 
 // AutoMapper: scans the assembly containing MappingProfile for all profiles
 builder.Services.AddAutoMapper(typeof(MappingProfile));
 
 // Business services
 builder.Services.AddScoped<IMatchService, MatchService>();
-
+builder.Services.AddScoped<ITeamService, TeamService>();
+builder.Services.AddScoped<IBetService, BetService>();
 
 var app = builder.Build();
 
